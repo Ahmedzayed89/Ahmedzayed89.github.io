@@ -2559,7 +2559,7 @@ body .hero .specialty li,body .hero .specialty li.featured,body .hero .specialty
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
             <span data-en="Call Ahmed" data-ar="اتصال بأحمد">Call Ahmed</span>
           </a>
-          <a class="btn btn-ghost" href="assets/Ahmed-Zayed-M-Email.pdf.b64.txt" download="Ahmed-Zayed-M-Email.pdf" type="application/pdf" data-cv-download>
+          <a class="btn btn-ghost" href="#download-cv" data-cv-src="assets/Ahmed-Zayed-M-Email.pdf.b64.txt" data-cv-download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6l3.6-3.6 1.4 1.4-5 5-5-5L8.4 10 12 13.6V3h0zM5 19h14v2H5z" transform="translate(0,-1)"/></svg>
             <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
           </a>
@@ -3358,5 +3358,5 @@ body .hero .specialty li,body .hero .specialty li.featured,body .hero .specialty
   }
 })();
 </script>
-<script>document.querySelectorAll('[data-cv-download]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();fetch(a.href).then(function(r){return r.text()}).then(function(t){var bin=atob(t.trim());var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));var l=document.createElement('a');l.href=url;l.download='Ahmed-Zayed-M-Email.pdf';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000)}).catch(function(){window.location.href=a.href})})});</script></body>
+<script>(function(){var busy=false;document.querySelectorAll('[data-cv-download]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(busy)return;busy=true;fetch(a.getAttribute('data-cv-src')).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));var l=document.createElement('a');l.href=url;l.download='Ahmed-Zayed-M-Email.pdf';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url);busy=false},4000)}).catch(function(){busy=false})})})})();</script></body>
 </html>
