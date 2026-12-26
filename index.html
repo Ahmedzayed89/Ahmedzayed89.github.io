@@ -2559,7 +2559,7 @@ body .hero .specialty li,body .hero .specialty li.featured,body .hero .specialty
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
             <span data-en="Call Ahmed" data-ar="اتصال بأحمد">Call Ahmed</span>
           </a>
-          <a class="btn btn-ghost" href="assets/asset-b4cd7daaf8.pdf.b64.txt" download="Ahmed-Zayed-M-Email.pdf" type="application/pdf" data-cv-download>
+          <a class="btn btn-ghost" href="assets/Ahmed-Zayed-M-Email.pdf.b64.txt" download="Ahmed-Zayed-M-Email.pdf" type="application/pdf" data-cv-download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6l3.6-3.6 1.4 1.4-5 5-5-5L8.4 10 12 13.6V3h0zM5 19h14v2H5z" transform="translate(0,-1)"/></svg>
             <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
           </a>
@@ -3034,48 +3034,6 @@ body .hero .specialty li,body .hero .specialty li.featured,body .hero .specialty
     });
   });
 
-
-  /* CV download — the mechanism Ahmed confirmed working: fetch the PDF,
-     hand it over as a blob download; if that is blocked, open the PDF
-     itself so it can be saved from the viewer. Native href+download
-     remains for no-JS. Two guards keep it working everywhere:
-     the blob is re-typed as application/pdf (some hosts serve the asset
-     as octet-stream, which webviews refuse to save), and inside an
-     embedded preview frame — where blob downloads are silently blocked
-     — the PDF opens directly instead, in the same tap. */
-  document.querySelectorAll('[data-cv-download]').forEach(function(a){
-    a.addEventListener('click', function(ev){
-      var href = a.getAttribute('href');
-      var embedded = false;
-      try{ embedded = window.self !== window.top; }catch(e){ embedded = true; }
-      if (embedded){
-        ev.preventDefault();
-        window.open(href, '_blank', 'noopener');
-        return;
-      }
-      if (!window.fetch || !window.URL || !URL.createObjectURL) return;
-      ev.preventDefault();
-      fetch(href).then(function(r){
-        if (!r.ok) throw new Error('cv fetch ' + r.status);
-        return r.blob();
-      }).then(function(blob){
-        var pdf = blob.type === 'application/pdf'
-          ? blob : new Blob([blob], {type: 'application/pdf'});
-        var url = URL.createObjectURL(pdf);
-        var tmp = document.createElement('a');
-        tmp.href = url;
-        tmp.download = 'Ahmed-Zayed-M-Email.pdf';
-        document.body.appendChild(tmp);
-        tmp.click();
-        setTimeout(function(){
-          tmp.remove();
-          URL.revokeObjectURL(url);
-        }, 60000);
-      }).catch(function(){
-        window.open(href, '_blank', 'noopener');
-      });
-    });
-  });
 
   /* Two design directions; choice persists across visits. */
   function setTheme(choice, save){
